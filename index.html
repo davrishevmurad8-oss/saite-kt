@@ -3,27 +3,64 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мой сайт на три экрана</title>
+  <title>Сайт с переключением экранов</title>
   <style>
-    /* Базовые настройки страницы */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
+    body {
       font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: white;
     }
 
-    /* Общий стиль для всех трёх экранов */
-    .screen {
-      min-height: 100vh;
+    /* Верхнее меню навигации */
+    .menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(15, 23, 42, 0.95);
+      padding: 16px 20px;
       display: flex;
+      justify-content: center;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .menu button {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #cbd5e1;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Подсветка активной кнопки в меню */
+    .menu button.active {
+      background-color: #3b82f6;
+      border-color: #3b82f6;
+      color: white;
+      font-weight: bold;
+    }
+
+    /* Все экраны по умолчанию скрыты */
+    .screen {
+      display: none;
+      min-height: 100vh;
       align-items: center;
       justify-content: center;
-      padding: 40px 20px;
+      padding: 90px 20px 40px;
+    }
+
+    /* Показываем только активный экран */
+    .screen.active {
+      display: flex;
     }
 
     .container {
@@ -32,42 +69,43 @@
       text-align: center;
     }
 
-    /* Первый экран */
-    .first {
-      background-color: #1e293b;
-      color: white;
-    }
+    /* Цвета разных экранов */
+    .home { background-color: #1e293b; }
+    .catalog { background-color: #f8fafc; color: #1e293b; }
+    .contacts { background-color: #0f172a; }
 
-    .first h1 {
-      font-size: 42px;
+    h1, h2 {
+      font-size: 36px;
       margin-bottom: 16px;
     }
 
-    .first p {
+    p {
       font-size: 18px;
-      color: #cbd5e1;
       margin-bottom: 28px;
+      opacity: 0.85;
     }
 
-    /* Второй экран */
-    .second {
-      background-color: #f8fafc;
-      color: #1e293b;
+    .btn {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .second h2 {
-      font-size: 32px;
-      margin-bottom: 32px;
-    }
-
+    /* Карточки для каталога */
     .cards {
       display: flex;
       gap: 20px;
       flex-wrap: wrap;
+      margin-top: 24px;
     }
 
     .card {
-      background-color: white;
+      background: white;
       padding: 24px;
       border-radius: 12px;
       flex: 1;
@@ -77,104 +115,78 @@
 
     .card h3 {
       margin-bottom: 10px;
-      font-size: 20px;
-    }
-
-    .card p {
-      color: #475569;
-      line-height: 1.5;
-    }
-
-    .second-btn {
-      margin-top: 32px;
-    }
-
-    /* Третий экран */
-    .third {
-      background-color: #0f172a;
-      color: white;
-    }
-
-    .third h2 {
-      font-size: 32px;
-      margin-bottom: 16px;
-    }
-
-    .third p {
-      font-size: 18px;
-      color: #cbd5e1;
-      margin-bottom: 28px;
-    }
-
-    .links {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* Стили кнопок */
-    .btn {
-      display: inline-block;
-      background-color: #3b82f6;
-      color: white;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    /* Прозрачная кнопка с рамкой для возврата наверх */
-    .btn-outline {
-      background-color: transparent;
-      border: 2px solid #3b82f6;
     }
   </style>
 </head>
 <body>
 
-  <!-- Первый экран -->
-  <section id="first-screen" class="screen first">
+  <!-- Верхнее меню -->
+  <nav class="menu">
+    <button class="tab-btn active" onclick="openScreen('home', this)">Главная</button>
+    <button class="tab-btn" onclick="openScreen('catalog', this)">Каталог</button>
+    <button class="tab-btn" onclick="openScreen('contacts', this)">Контакты</button>
+  </nav>
+
+  <!-- Экран 1: Главная -->
+  <section id="home" class="screen home active">
     <div class="container">
-      <h1>Привет, я Алексей</h1>
-      <p>Создаю простые и понятные сайты для малого бизнеса и личных проектов.</p>
-      <a href="#second-screen" class="btn">Узнать подробнее</a>
+      <h1>Добро пожаловать</h1>
+      <p>Нажмите на кнопку ниже или выберите раздел в верхнем меню.</p>
+      <button class="btn" onclick="openScreen('catalog', document.querySelectorAll('.tab-btn')[1])">Перейти в каталог</button>
     </div>
   </section>
 
-  <!-- Второй экран -->
-  <section id="second-screen" class="screen second">
+  <!-- Экран 2: Каталог -->
+  <section id="catalog" class="screen catalog">
     <div class="container">
-      <h2>Что я умею</h2>
+      <h2>Каталог товаров</h2>
       <div class="cards">
         <div class="card">
-          <h3>Вёрстка</h3>
-          <p>Собираю аккуратные страницы на HTML и CSS.</p>
+          <h3>Товар №1</h3>
+          <p>Краткое описание первого товара и его цена.</p>
+          <button class="btn" onclick="openScreen('contacts', document.querySelectorAll('.tab-btn')[2])">Заказать</button>
         </div>
         <div class="card">
-          <h3>Адаптив</h3>
-          <p>Сайты одинаково хорошо смотрятся на ПК и телефоне.</p>
+          <h3>Товар №2</h3>
+          <p>Краткое описание второго товара и его цена.</p>
+          <button class="btn" onclick="openScreen('contacts', document.querySelectorAll('.tab-btn')[2])">Заказать</button>
         </div>
         <div class="card">
-          <h3>Запуск</h3>
-          <p>Помогаю выложить готовый проект в интернет.</p>
+          <h3>Товар №3</h3>
+          <p>Краткое описание третьего товара и его цена.</p>
+          <button class="btn" onclick="openScreen('contacts', document.querySelectorAll('.tab-btn')[2])">Заказать</button>
         </div>
       </div>
-      <a href="#third-screen" class="btn second-btn">Связаться со мной</a>
     </div>
   </section>
 
-  <!-- Третий экран -->
-  <section id="third-screen" class="screen third">
+  <!-- Экран 3: Контакты -->
+  <section id="contacts" class="screen contacts">
     <div class="container">
-      <h2>Давайте обсудим проект</h2>
-      <p>Напишите мне в мессенджер или на почту — отвечу в течение дня.</p>
-      <div class="links">
-        <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
-        <a href="#first-screen" class="btn btn-outline">Наверх ↑</a>
-      </div>
+      <h2>Контакты и заказ</h2>
+      <p>Свяжитесь с нами для оформления заказа: +7 (999) 000-00-00</p>
+      <button class="btn" onclick="openScreen('home', document.querySelectorAll('.tab-btn')[0])">Вернуться на главную</button>
     </div>
   </section>
+
+  <!-- Скрипт переключения экранов -->
+  <script>
+    function openScreen(screenId, clickedBtn) {
+      // 1. Прячем все экраны
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      // 2. Убираем подсветку со всех кнопок меню
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      // 3. Показываем нужный экран и подсвечиваем его кнопку
+      document.getElementById(screenId).classList.add('active');
+      clickedBtn.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>
