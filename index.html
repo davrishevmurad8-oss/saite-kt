@@ -1,42 +1,180 @@
-<!-- Первый экран -->
-<section id="first-screen" class="screen first">
-  <div class="container">
-    <h1>Привет, я Алексей</h1>
-    <p>Создаю простые и понятные сайты для малого бизнеса и личных проектов.</p>
-    <a href="#second-screen" class="btn">Узнать подробнее</a>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мой сайт на три экрана</title>
+  <style>
+    /* Базовые настройки страницы */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<!-- Второй экран -->
-<section id="second-screen" class="screen second">
-  <div class="container">
-    <h2>Что я умею</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Вёрстка</h3>
-        <p>Собираю аккуратные страницы на HTML и CSS.</p>
+    html {
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Общий стиль для всех трёх экранов */
+    .screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Первый экран */
+    .first {
+      background-color: #1e293b;
+      color: white;
+    }
+
+    .first h1 {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+
+    .first p {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    /* Второй экран */
+    .second {
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    .second h2 {
+      font-size: 32px;
+      margin-bottom: 32px;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: white;
+      padding: 24px;
+      border-radius: 12px;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .second-btn {
+      margin-top: 32px;
+    }
+
+    /* Третий экран */
+    .third {
+      background-color: #0f172a;
+      color: white;
+    }
+
+    .third h2 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .third p {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .links {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Стили кнопок */
+    .btn {
+      display: inline-block;
+      background-color: #3b82f6;
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    /* Прозрачная кнопка с рамкой для возврата наверх */
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Первый экран -->
+  <section id="first-screen" class="screen first">
+    <div class="container">
+      <h1>Привет, я Алексей</h1>
+      <p>Создаю простые и понятные сайты для малого бизнеса и личных проектов.</p>
+      <a href="#second-screen" class="btn">Узнать подробнее</a>
+    </div>
+  </section>
+
+  <!-- Второй экран -->
+  <section id="second-screen" class="screen second">
+    <div class="container">
+      <h2>Что я умею</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Вёрстка</h3>
+          <p>Собираю аккуратные страницы на HTML и CSS.</p>
+        </div>
+        <div class="card">
+          <h3>Адаптив</h3>
+          <p>Сайты одинаково хорошо смотрятся на ПК и телефоне.</p>
+        </div>
+        <div class="card">
+          <h3>Запуск</h3>
+          <p>Помогаю выложить готовый проект в интернет.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Адаптив</h3>
-        <p>Сайты одинаково хорошо смотрятся на ПК и телефоне.</p>
-      </div>
-      <div class="card">
-        <h3>Запуск</h3>
-        <p>Помогаю выложить готовый проект в интернет.</p>
+      <a href="#third-screen" class="btn second-btn">Связаться со мной</a>
+    </div>
+  </section>
+
+  <!-- Третий экран -->
+  <section id="third-screen" class="screen third">
+    <div class="container">
+      <h2>Давайте обсудим проект</h2>
+      <p>Напишите мне в мессенджер или на почту — отвечу в течение дня.</p>
+      <div class="links">
+        <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
+        <a href="#first-screen" class="btn btn-outline">Наверх ↑</a>
       </div>
     </div>
-    <a href="#third-screen" class="btn second-btn">Связаться со мной</a>
-  </div>
-</section>
+  </section>
 
-<!-- Третий экран -->
-<section id="third-screen" class="screen third">
-  <div class="container">
-    <h2>Давайте обсудим проект</h2>
-    <p>Напишите мне в мессенджер или на почту — отвечу в течение дня.</p>
-    <div class="links">
-      <a href="https://t.me" target="_blank" class="btn">Написать в Telegram</a>
-      <a href="#first-screen" class="btn btn-outline">Наверх ↑</a>
-    </div>
-  </div>
-</section>
+</body>
+</html>
